@@ -1,109 +1,83 @@
 (() => {
   const root = document.documentElement;
-  const dial = document.getElementById('roast-dial');
-  const svg = dial.querySelector('svg');
-  const ticksGroup = document.getElementById('dial-ticks');
-  const progress = document.getElementById('dial-progress');
+  const lever = document.getElementById('roast-dial');
+  const fill = document.getElementById('dial-fill');
   const handle = document.getElementById('dial-handle');
+  const ticksBox = document.getElementById('dial-ticks');
   const nameEl = document.getElementById('roast-name');
   const valEl = document.getElementById('roast-val');
   const descEl = document.getElementById('roast-desc');
-  const beanRotate = document.getElementById('bean-rotate');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const NS = 'http://www.w3.org/2000/svg';
-  const CX = 160;
-  const CY = 160;
-  const R = 122;
-  const START = 135;
-  const SWEEP = 270;
-  const ARC = 750;
-  const INK = [23, 19, 14];
-  const PAPER = [244, 239, 230];
+  const INK = [31, 48, 38];
 
   const STOPS = [
     {
       t: 0,
-      bg: '#f4efe6',
-      surface: '#17130e',
-      rule: '#d5cab7',
-      accent: '#c8501b',
-      bean: '#bd8c56',
-      crease: '#8f6437',
-      hi: '#e2c190'
+      bg: '#DFE8CF',
+      paper: '#EFF3E1',
+      panel: '#1D4A34',
+      line: '#B4C39B',
+      accent: '#A6361B',
+      muted: '#43563F',
+      bean: '#7D8D4B',
+      beanDeep: '#5E6F36'
     },
     {
-      t: 0.12,
-      bg: '#f4efe6',
-      surface: '#17130e',
-      rule: '#d5cab7',
-      accent: '#c8501b',
-      bean: '#c79660',
-      crease: '#936a3b',
-      hi: '#e5c696'
+      t: 0.38,
+      bg: '#E8DFBC',
+      paper: '#F4ECCF',
+      panel: '#1E4430',
+      line: '#BFAE82',
+      accent: '#9E3A19',
+      muted: '#54452C',
+      bean: '#9C6B34',
+      beanDeep: '#7A5226'
     },
     {
-      t: 0.3,
-      bg: '#e9d8bd',
-      surface: '#17130e',
-      rule: '#c9b593',
-      accent: '#c8501b',
-      bean: '#b57e47',
-      crease: '#80552c',
-      hi: '#d6a970'
-    },
-    {
-      t: 0.45,
-      bg: '#5f3a22',
-      surface: '#1a140e',
-      rule: '#6b503b',
-      accent: '#d46024',
-      bean: '#7a4623',
-      crease: '#4a2811',
-      hi: '#a3643a'
-    },
-    {
-      t: 0.7,
-      bg: '#2e2118',
-      surface: '#1f1811',
-      rule: '#493b2d',
-      accent: '#de6c2e',
-      bean: '#4b2c19',
-      crease: '#27150b',
-      hi: '#77492a'
+      t: 0.68,
+      bg: '#ECCE97',
+      paper: '#F6E2B4',
+      panel: '#2C2019',
+      line: '#BE9761',
+      accent: '#963816',
+      muted: '#5A4026',
+      bean: '#6B4525',
+      beanDeep: '#4E3018'
     },
     {
       t: 1,
-      bg: '#17130e',
-      surface: '#241c14',
-      rule: '#3a3026',
-      accent: '#e2703a',
-      bean: '#2e1c12',
-      crease: '#150c07',
-      hi: '#5a3a22'
+      bg: '#E4B87E',
+      paper: '#F1D5A2',
+      panel: '#201511',
+      line: '#B0824F',
+      accent: '#8E3513',
+      muted: '#583E22',
+      bean: '#3D2311',
+      beanDeep: '#281507'
     }
   ];
 
-  const WATCHED = ['bg', 'surface', 'rule', 'accent', 'bean', 'crease', 'hi'];
+  const WATCHED = ['bg', 'paper', 'panel', 'line', 'accent', 'muted', 'bean', 'beanDeep'];
 
   const STAGES = [
     {
       limit: 34,
-      name: 'Jasny',
-      long: 'Jasny wypał',
-      desc: 'Kwiaty, cytrusy i biała herbata. Kwasowość jest tu pierwsza, słodycz zaraz za nią.'
+      name: 'Light',
+      long: 'Light roast',
+      desc: 'Flowers, citrus and white tea. Bright acidity first, sweetness right behind it.'
     },
     {
       limit: 67,
-      name: 'Średni',
-      long: 'Średni wypał',
-      desc: 'Karmel, mleczna czekolada i orzechy. Wypał, po który sięgamy najczęściej.'
+      name: 'Medium',
+      long: 'Medium roast',
+      desc: 'Caramel, milk chocolate and nuts. The roast we reach for most often on the bar.'
     },
     {
       limit: 101,
-      name: 'Ciemny',
-      long: 'Ciemny wypał',
-      desc: 'Gorzka czekolada, melasa i dym. Dobrze znosi mleko i nie potrzebuje cukru.'
+      name: 'Dark',
+      long: 'Dark roast',
+      desc: 'Dark chocolate, molasses and a little smoke. Handles milk well and needs no sugar.'
     }
   ];
 
@@ -133,18 +107,16 @@
   const contrastRatio = (a, b) => {
     const l1 = luminance(a);
     const l2 = luminance(b);
-    const hi = Math.max(l1, l2);
-    const lo = Math.min(l1, l2);
-    return (hi + 0.05) / (lo + 0.05);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   };
 
-  const readable = (preferred, fg, bg, min = 4.5) => {
+  const readable = (preferred, bg, min = 4.5) => {
     let lo = 0;
     let hi = 1;
-    let out = fg;
-    for (let i = 0; i < 12; i += 1) {
+    let out = preferred;
+    for (let i = 0; i < 14; i += 1) {
       const k = (lo + hi) / 2;
-      const candidate = mixRgb(preferred, fg, k);
+      const candidate = mixRgb(preferred, INK, k);
       if (contrastRatio(candidate, bg) >= min) {
         out = candidate;
         hi = k;
@@ -172,124 +144,98 @@
 
   let current = 18;
   let dragging = false;
+  let liveTimer = null;
+
+  const announce = (stage) => {
+    if (liveTimer) {
+      clearTimeout(liveTimer);
+    }
+    liveTimer = setTimeout(() => {
+      descEl.textContent = stage.desc;
+      liveTimer = null;
+    }, 450);
+  };
 
   const apply = (raw) => {
     current = Math.min(100, Math.max(0, raw));
     const t = current / 100;
     const c = sample(t);
-    const dark = luminance(c.bg) < 0.2;
-    const fg = dark ? PAPER : INK;
 
     root.style.setProperty('--bg', cssRgb(c.bg));
-    root.style.setProperty('--fg', cssRgb(fg));
-    root.style.setProperty('--surface', cssRgb(c.surface));
-    root.style.setProperty('--rule', cssRgb(c.rule));
-    root.style.setProperty('--accent', cssRgb(c.accent));
-    root.style.setProperty(
-      '--accent-display',
-      cssRgb(readable(c.accent, fg, c.bg, 3))
-    );
-    root.style.setProperty(
-      '--muted',
-      cssRgb(readable(mixRgb(fg, c.bg, 0.28), fg, c.bg, 4.5))
-    );
-    root.style.setProperty(
-      '--accent-text',
-      cssRgb(readable(mixRgb(c.accent, fg, dark ? 0.2 : 0.38), fg, c.bg, 4.6))
-    );
+    root.style.setProperty('--paper', cssRgb(c.paper));
+    root.style.setProperty('--panel', cssRgb(c.panel));
+    root.style.setProperty('--line', cssRgb(c.line));
     root.style.setProperty('--bean', cssRgb(c.bean));
-    root.style.setProperty('--bean-crease', cssRgb(c.crease));
-    root.style.setProperty('--bean-hi', cssRgb(c.hi));
+    root.style.setProperty('--bean-deep', cssRgb(c.beanDeep));
+    root.style.setProperty('--accent', cssRgb(readable(c.accent, c.bg)));
+    root.style.setProperty('--muted', cssRgb(readable(c.muted, c.bg)));
 
     if (themeMeta) themeMeta.setAttribute('content', cssRgb(c.bg));
 
     const stage = stageFor(current);
     nameEl.textContent = stage.name;
     valEl.textContent = `${Math.round(current)} / 100`;
-    descEl.textContent = stage.desc;
-    dial.setAttribute('aria-valuenow', String(Math.round(current)));
-    dial.setAttribute('aria-valuetext', `${stage.long}, ${Math.round(current)} z 100`);
+    announce(stage);
+    lever.setAttribute('aria-valuenow', String(Math.round(current)));
+    lever.setAttribute('aria-valuetext', `${stage.long}, ${Math.round(current)} out of 100`);
 
-    progress.style.strokeDashoffset = String(ARC * (1 - t));
-
-    const angle = ((START + SWEEP * t) * Math.PI) / 180;
-    const hx = CX + R * Math.cos(angle);
-    const hy = CY + R * Math.sin(angle);
-    handle.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)})`);
-
-    if (beanRotate) {
-      beanRotate.setAttribute('transform', `rotate(${(t * 42 - 16).toFixed(1)} 80 100)`);
-    }
+    const pct = `${current}%`;
+    handle.style.left = pct;
+    fill.style.width = `calc(${pct} - ${current * 0.04}px)`;
   };
 
   const buildTicks = () => {
     const fragment = document.createDocumentFragment();
-    for (let i = 0; i <= 30; i += 1) {
-      const t = i / 30;
-      const angle = ((START + SWEEP * t) * Math.PI) / 180;
-      const major = i % 10 === 0;
-      const r1 = 143;
-      const r2 = major ? 156 : 150;
-      const line = document.createElementNS(NS, 'line');
-      line.setAttribute('x1', (CX + r1 * Math.cos(angle)).toFixed(2));
-      line.setAttribute('y1', (CY + r1 * Math.sin(angle)).toFixed(2));
-      line.setAttribute('x2', (CX + r2 * Math.cos(angle)).toFixed(2));
-      line.setAttribute('y2', (CY + r2 * Math.sin(angle)).toFixed(2));
-      line.setAttribute('class', major ? 'tick tick-major' : 'tick');
-      fragment.appendChild(line);
+    for (let i = 0; i <= 20; i += 1) {
+      const tick = document.createElement('span');
+      tick.style.left = `${i * 5}%`;
+      if (i % 5 === 0) tick.className = 'tick-major';
+      fragment.appendChild(tick);
     }
-    ticksGroup.appendChild(fragment);
+    ticksBox.appendChild(fragment);
   };
 
-  const pointerPoint = (event) => {
-    const rect = svg.getBoundingClientRect();
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * 320,
-      y: ((event.clientY - rect.top) / rect.height) * 320
-    };
+  const valueFromClientX = (clientX) => {
+    const rect = lever.getBoundingClientRect();
+    if (rect.width === 0) return current;
+    const ratio = (clientX - rect.left) / rect.width;
+    return Math.min(1, Math.max(0, ratio)) * 100;
   };
-
-  const valueFromPoint = (point) => {
-    const deg = (Math.atan2(point.y - CY, point.x - CX) * 180) / Math.PI;
-    const rel = (deg - START + 360) % 360;
-    if (rel <= SWEEP) return (rel / SWEEP) * 100;
-    return rel < SWEEP + 45 ? 100 : 0;
-  };
-
-  const valueFromPointer = (event) => valueFromPoint(pointerPoint(event));
 
   const endDrag = (event) => {
     if (!dragging) return;
     dragging = false;
     document.body.classList.remove('is-dragging');
-    if (event && dial.hasPointerCapture(event.pointerId)) {
-      dial.releasePointerCapture(event.pointerId);
+    if (event && event.pointerId !== undefined && lever.hasPointerCapture &&
+        lever.hasPointerCapture(event.pointerId)) {
+      lever.releasePointerCapture(event.pointerId);
     }
   };
 
-  dial.addEventListener('pointerdown', (event) => {
+  lever.addEventListener('pointerdown', (event) => {
     if (event.button !== undefined && event.button !== 0) return;
-    const point = pointerPoint(event);
-    if (Math.hypot(point.x - CX, point.y - CY) < 36) return;
     dragging = true;
-    dial.setPointerCapture(event.pointerId);
+    if (lever.setPointerCapture) {
+      try { lever.setPointerCapture(event.pointerId); } catch (e) { /* pointer already released */ }
+    }
     document.body.classList.add('is-dragging');
-    apply(valueFromPointer(event));
+    apply(valueFromClientX(event.clientX));
     event.preventDefault();
   });
 
-  dial.addEventListener('pointermove', (event) => {
-    if (dragging) apply(valueFromPointer(event));
+  lever.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    apply(valueFromClientX(event.clientX));
   });
 
-  dial.addEventListener('pointerup', endDrag);
-  dial.addEventListener('pointercancel', endDrag);
-  dial.addEventListener('lostpointercapture', () => {
+  lever.addEventListener('pointerup', endDrag);
+  lever.addEventListener('pointercancel', endDrag);
+  lever.addEventListener('lostpointercapture', () => {
     dragging = false;
     document.body.classList.remove('is-dragging');
   });
 
-  dial.addEventListener('keydown', (event) => {
+  lever.addEventListener('keydown', (event) => {
     const step = event.shiftKey ? 10 : 4;
     let next = current;
     switch (event.key) {
