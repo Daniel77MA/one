@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palarnia Północ | Kawa palona w Warszawie</title>
+  <meta name="description" content="Palarnia Północ to mała palarnia kawy na Nowym Świecie w Warszawie. Wypalamy partiami po dwanaście kilogramów, w poniedziałki i czwartki.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Palarnia Północ, początek strony">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2 20 21 12 16.5 4 21Z" fill="currentColor"/>
+        </svg>
+        <span>Palarnia Północ</span>
+      </a>
+      <nav class="site-nav" aria-label="Główna nawigacja">
+        <a href="#wypal">Wypał</a>
+        <a href="#kawy">Kawy</a>
+        <a href="#parzenie">Parzenie</a>
+        <a href="#odwiedziny">Odwiedziny</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="hero-kicker">Palarnia kawy, Warszawa</p>
+          <h1 id="hero-title">Kawa palona<br><em>przed świtem.</em></h1>
+          <div class="hero-foot">
+            <div class="hero-foot-text">
+              <p class="hero-lead">Palarnia Północ to mała palarnia na Nowym Świecie. Wypalamy partiami po dwanaście kilogramów, w poniedziałki i czwartki, zanim otworzymy drzwi.</p>
+              <div class="hero-actions">
+                <a class="btn" href="#wypal">Ustaw wypał ziarna</a>
+                <a class="text-link" href="#kawy">Kawy w tym tygodniu ↓</a>
+              </div>
+            </div>
+            <figure class="hero-bean">
+              <svg viewBox="0 0 160 200" aria-hidden="true" focusable="false">
+                <g id="bean-rotate">
+                  <g transform="rotate(18 80 100)">
+                    <ellipse class="bean-body" cx="80" cy="100" rx="50" ry="76"/>
+                    <ellipse class="bean-hi" cx="65" cy="82" rx="15" ry="43"/>
+                    <path class="bean-crease" d="M84 28C68 62 94 92 80 128C72 148 76 162 82 172"/>
+                  </g>
+                </g>
+              </svg>
+              <figcaption>Partia 214, 12 kg</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Dziś w palarni">
+          <div>
+            <p class="panel-kicker">Dziś w palarni</p>
+            <p class="panel-time">8:00–19:00</p>
+            <p class="panel-addr">Nowy Świat 41<br>00-042 Warszawa</p>
+          </div>
+          <div class="panel-foot">
+            <p>Na barze: Etiopia Guji, przelew V60.</p>
+            <p>Świeży wypał w poniedziałki i czwartki.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="roast section" id="wypal" aria-labelledby="wypal-title">
+      <div class="container roast-grid">
+        <div class="roast-copy">
+          <p class="section-no" aria-hidden="true">01</p>
+          <h2 id="wypal-title">Wypał zmienia wszystko, nie tylko kolor.</h2>
+          <p>Jasne ziarno jest kwaśne i pachnie cytrusami. Ciemne robi się gorzkie, słodkie od melasy i cięższe. Na tej stronie możesz przejść całą drogę: przesuń kropkę na tarczy, a papier, atrament i ziarno zmienią się razem z wypałem.</p>
+          <p>W palarni tę samą decyzję podejmujemy przy bębnie. Kończymy wypał wtedy, gdy ziarno ma kolor, który chcemy, a nie gdy minie sztywny czas.</p>
+          <p class="dial-hint">Przeciągnij kropkę. Strzałki na klawiaturze też działają.</p>
+        </div>
+
+        <div class="dial-wrap">
+          <div class="dial" id="roast-dial" role="slider" tabindex="0" aria-label="Poziom wypału kawy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-valuetext="Jasny wypał, 18 z 100">
+            <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+              <g id="dial-ticks"></g>
+              <circle class="dial-track" cx="160" cy="160" r="122" pathLength="1000" transform="rotate(135 160 160)"/>
+              <circle class="dial-progress" id="dial-progress" cx="160" cy="160" r="122" pathLength="1000" transform="rotate(135 160 160)" style="stroke-dashoffset: 615"/>
+              <text class="dial-end" x="62" y="304" text-anchor="middle">JASNY</text>
+              <text class="dial-end" x="258" y="304" text-anchor="middle">CIEMNY</text>
+              <g id="dial-handle" transform="translate(38.24 152.34)">
+                <circle class="handle-body" r="17"/>
+                <circle class="handle-dot" r="5"/>
+              </g>
+            </svg>
+            <div class="dial-readout" aria-hidden="true">
+              <span class="dial-readout-label">Wypał</span>
+              <span class="dial-readout-name" id="roast-name">Jasny</span>
+              <span class="dial-readout-val" id="roast-val">18 / 100</span>
+            </div>
+          </div>
+          <p class="dial-desc" id="roast-desc">Kwiaty, cytrusy i biała herbata. Kwasowość jest tu pierwsza, słodycz zaraz za nią.</p>
+          <p class="dial-note">Kolor strony podąża za wypałem, tak jak ziarno w bębnie.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="coffees section" id="kawy" aria-labelledby="kawy-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-no" aria-hidden="true">02</p>
+            <h2 id="kawy-title">Trzy kawy, które mielimy codziennie.</h2>
+          </div>
+          <p class="section-aside">Zmieniamy je, gdy kończy się partia. Każdy worek datujemy dniem wypału, nie dniem pakowania.</p>
+        </div>
+
+        <ol class="coffee-list">
+          <li class="coffee">
+            <span class="coffee-index">01</span>
+            <div class="coffee-name">
+              <h3>Etiopia Guji</h3>
+              <p class="coffee-origin">Uraga, Oromia · Heirloom · myta · 1950–2100 m</p>
+            </div>
+            <p class="coffee-notes">Bergamotka, brzoskwinia, biała herbata. Najlepsza rano, bez dodatków.</p>
+            <div class="coffee-meta">
+              <span class="roast-tag">Wypał jasny</span>
+              <span>250 g</span>
+              <span class="price">52 zł</span>
+            </div>
+          </li>
+          <li class="coffee">
+            <span class="coffee-index">02</span>
+            <div class="coffee-name">
+              <h3>Kolumbia Huila</h3>
+              <p class="coffee-origin">Finca El Roble · Caturra i Castillo · fermentacja 48 h · 1750 m</p>
+            </div>
+            <p class="coffee-notes">Karmel, czerwone jabłko, mleczna czekolada. Dobra i na przelew, i do ekspresu.</p>
+            <div class="coffee-meta">
+              <span class="roast-tag">Wypał średni</span>
+              <span>250 g</span>
+              <span class="price">48 zł</span>
+            </div>
+          </li>
+          <li class="coffee">
+            <span class="coffee-index">03</span>
+            <div class="coffee-name">
+              <h3>Brazylia Cerrado</h3>
+              <p class="coffee-origin">Fazenda Serra Negra · Yellow Bourbon · naturalna · 1100 m</p>
+            </div>
+            <p class="coffee-notes">Orzech laskowy, kakao, melasa. Do mleka, do kawiarki, na długie popołudnie.</p>
+            <div class="coffee-meta">
+              <span class="roast-tag">Wypał ciemny</span>
+              <span>250 g</span>
+              <span class="price">44 zł</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="coffee-foot">Mielimy na miejscu pod wybraną metodę. Ziarno w całych workach kupisz w sklepie albo zamówisz mailem; wysyłamy w poniedziałki i czwartki.</p>
+      </div>
+    </section>
+
+    <section class="brew section" id="parzenie" aria-labelledby="parzenie-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-no" aria-hidden="true">03</p>
+            <h2 id="parzenie-title">Proporcje, które sprawdzają się na barze.</h2>
+          </div>
+          <p class="section-aside">Wszystko liczymy od wagi. Wodę zagotuj raz i odstaw na chwilę, kawę zmiel tuż przed parzeniem.</p>
+        </div>
+
+        <table class="brew-table">
+          <caption class="sr-only">Poradnik parzenia kawy Palarni Północ</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metoda</th>
+              <th scope="col">Mielenie</th>
+              <th scope="col">Kawa</th>
+              <th scope="col">Woda</th>
+              <th scope="col">Temperatura</th>
+              <th scope="col">Czas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Przelew V60</th>
+              <td data-label="Mielenie">Drobne, jak cukier</td>
+              <td data-label="Kawa">15 g</td>
+              <td data-label="Woda">250 ml</td>
+              <td data-label="Temperatura">94°C</td>
+              <td data-label="Czas">2:30–3:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Aeropress</th>
+              <td data-label="Mielenie">Drobniejsze niż do przelewu</td>
+              <td data-label="Kawa">14 g</td>
+              <td data-label="Woda">220 ml</td>
+              <td data-label="Temperatura">85°C</td>
+              <td data-label="Czas">1:30, potem 30 s</td>
+            </tr>
+            <tr>
+              <th scope="row">French press</th>
+              <td data-label="Mielenie">Grube, jak kruszony pieprz</td>
+              <td data-label="Kawa">30 g</td>
+              <td data-label="Woda">500 ml</td>
+              <td data-label="Temperatura">95°C</td>
+              <td data-label="Czas">4:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Kawiarka</th>
+              <td data-label="Mielenie">Drobne, ale nie puder</td>
+              <td data-label="Kawa">16 g</td>
+              <td data-label="Woda">160 ml w podstawie</td>
+              <td data-label="Temperatura">wrzątek</td>
+              <td data-label="Czas">2:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Espresso</th>
+              <td data-label="Mielenie">Bardzo drobne, jak mąka</td>
+              <td data-label="Kawa">18 g</td>
+              <td data-label="Woda">36 g w filiżance</td>
+              <td data-label="Temperatura">93°C</td>
+              <td data-label="Czas">27–30 s</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="brew-note">Kawę mielimy pod konkretną metodę, więc jeśli nie masz młynka, powiedz przy zamówieniu, jak parzysz. Do przelewu polecamy wodę o twardości około 80 ppm; zwykły dzbanek z filtrem zwykle wystarcza.</p>
+      </div>
+    </section>
+
+    <section class="visit section" id="odwiedziny" aria-labelledby="odwiedziny-title">
+      <div class="container">
+        <div class="visit-panel">
+          <div class="visit-head">
+            <p class="section-no" aria-hidden="true">04</p>
+            <h2 id="odwiedziny-title">Wpadnij po kawę. Zostań na drugą.</h2>
+            <p>Palarnia, sklep i bar mieszczą się w jednym lokalu. Możesz kupić ziarno, wypić espresso przy oknie albo poprosić o próbkę tego, co właśnie zsypaliśmy z bębna.</p>
+          </div>
+
+          <div class="visit-info">
+            <div class="visit-block">
+              <h3>Adres</h3>
+              <p>Nowy Świat 41<br>00-042 Warszawa</p>
+              <p>Wejście od podwórza, pierwsza brama za sklepem z płytami. Metro Świętokrzyska, sześć minut pieszo.</p>
+              <a class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nowy+%C5%9Awiat+41+Warszawa" target="_blank" rel="noopener">Otwórz w Mapach Google</a>
+            </div>
+
+            <div class="visit-block">
+              <h3>Godziny</h3>
+              <dl class="hours">
+                <div><dt>pon–pt</dt><dd>8:00–19:00</dd></div>
+                <div><dt>sobota</dt><dd>9:00–18:00</dd></div>
+                <div><dt>niedziela</dt><dd>zamknięte</dd></div>
+              </dl>
+              <p>W poniedziałki i czwartki po 14:00 wypalamy, więc w środku bywa głośno i gorąco.</p>
+            </div>
+
+            <div class="visit-block visit-block-wide">
+              <h3>Kontakt</h3>
+              <p><a class="visit-link" href="mailto:kawa@palarniapolnoc.pl">kawa@palarniapolnoc.pl</a><br><a class="visit-link" href="tel:+48224682107">22 468 21 07</a></p>
+              <p>Hurt i kawiarnie: ten sam numer, wewnętrzny 2. Odpisujemy zwykle tego samego dnia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2 20 21 12 16.5 4 21Z" fill="currentColor"/>
+        </svg>
+        <span>Palarnia Północ</span>
+      </div>
+      <p>Nowy Świat 41, 00-042 Warszawa<br><a href="mailto:kawa@palarniapolnoc.pl">kawa@palarniapolnoc.pl</a></p>
+      <p>© 2026 Palarnia Północ. Kawę wypalamy od 2016 roku.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
